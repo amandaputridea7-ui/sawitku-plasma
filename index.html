@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f4" />
+    <meta name="description" content="Dashboard untuk memantau modal, pemasukan bulanan, dan keuntungan kebun sawit plasma." />
+    <title>Sawitku — Monitoring Kebun Plasma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigasi utama">
+        <a class="brand" href="#" aria-label="Sawitku, beranda">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 26V13m0 4c-4.8 0-7.7-2.3-8.8-6 4.1-.4 7.1.8 8.8 3.7M16 15c.2-4.3 2.4-7.1 6.4-8.3.8 3.8-.4 6.7-3.7 8.6M16 20c3.9-1.6 7.2-.8 9.8 2.3-3.1 2.3-6.2 2.5-9.8.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-name">sawit<span>ku</span></span>
+        </a>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+        <nav class="navigation">
+          <a class="nav-link active" id="nav-dashboard-link" href="#dashboard" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link" id="nav-income-link" href="#riwayat">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h3m-3 3h7"/></svg>
+            <span>Pemasukan bulanan</span>
+          </a>
+          <button class="nav-link" id="nav-settings" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.1 1.9-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.2 1.5h-2.2l-.3-1.5a7.8 7.8 0 0 1-1.7-.7l-1.3.7-1.6-1.6.7-1.3a7.8 7.8 0 0 1-.7-1.7l-1.5-.3v-2.2l1.5-.3c.1-.6.4-1.2.7-1.7l-.7-1.3 1.6-1.6 1.3.7c.5-.3 1.1-.6 1.7-.7l.3-1.5h2.2l.2 1.5c.6.2 1.1.5 1.6.9l1.4-.5 1.1 1.9-1.1.9a7 7 0 0 1 0 1.9z"/></svg>
+            <span>Profil kebun</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-tip">
+          <span class="tip-icon" aria-hidden="true">✦</span>
+          <p>Catat rutin, pantau hasil kebun dengan lebih pasti.</p>
+        </div>
+        <div class="sidebar-footer">
+          <span class="online-dot"></span>
+          Data tersimpan di perangkat ini
+        </div>
+      </aside>
+
+      <main class="main-content" id="dashboard">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M16 26V13m0 4c-4.8 0-7.7-2.3-8.8-6 4.1-.4 7.1.8 8.8 3.7M16 15c.2-4.3 2.4-7.1 6.4-8.3.8 3.8-.4 6.7-3.7 8.6M16 20c3.9-1.6 7.2-.8 9.8 2.3-3.1 2.3-6.2 2.5-9.8.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="brand-name">sawit<span>ku</span></span>
+          </div>
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong>Dashboard</strong></div>
+          <div class="topbar-actions">
+            <span class="today-label" id="today-label"></span>
+            <button class="button button-outline" id="export-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M4.5 15.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+              <span>Ekspor Excel</span>
+            </button>
+            <button class="button button-primary" id="add-income-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Tambah pemasukan</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow">RINGKASAN KEBUN</p>
+              <h1>Selamat datang di Sawitku <span class="wave" aria-hidden="true">👋</span></h1>
+              <p class="welcome-copy">Pantau perkembangan investasi kebun sawit plasma Anda.</p>
+            </div>
+            <button class="farm-select" id="farm-settings-button" type="button" aria-label="Atur profil kebun">
+              <span class="farm-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 20.5h18M5.5 20V10.5L12 6l6.5 4.5V20M9 20v-5h6v5M3 10l9-6 9 6"/></svg>
+              </span>
+              <span class="farm-select-copy"><span class="farm-select-label">KEBUN AKTIF</span><strong id="farm-name">Kebun Sawit Plasma</strong></span>
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg>
+            </button>
+          </section>
+
+          <section class="farm-summary" aria-label="Informasi kebun">
+            <div class="summary-item">
+              <span class="summary-icon area-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM12 12l8.5-4.5M12 12v9m0-9L3.5 7.5"/></svg>
+              </span>
+              <span><small>Luas lahan</small><strong id="farm-area">— <i>ha</i></strong></span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+              <span class="summary-icon date-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4m8-4v4M4 10h16"/></svg>
+              </span>
+              <span><small>Tanggal mulai investasi</small><strong id="farm-date">Belum diatur</strong></span>
+            </div>
+            <button class="summary-edit" id="edit-farm-button" type="button">Atur profil kebun <span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="metrics-grid" aria-label="Ringkasan keuangan">
+            <article class="metric-card">
+              <div class="metric-top">
+                <span class="metric-label">Total modal</span>
+                <span class="metric-icon capital-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 8.5h16v11H4zM4 9l2-4h13l1 4M16 14h4"/></svg>
+                </span>
+              </div>
+              <div class="metric-value" id="metric-capital">Rp0</div>
+              <div class="metric-foot"><span class="metric-dot neutral"></span>Modal awal pembelian kebun</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top">
+                <span class="metric-label">Total pemasukan</span>
+                <span class="metric-icon revenue-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 17.5 9 12l3.5 3.5 7-8M14.5 7.5h5v5"/></svg>
+                </span>
+              </div>
+              <div class="metric-value" id="metric-revenue">Rp0</div>
+              <div class="metric-foot"><span class="metric-dot green"></span><span id="revenue-foot">Akumulasi dari semua bulan</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top">
+                <span class="metric-label">Total biaya operasional</span>
+                <span class="metric-icon cost-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 7.5h14v12H5zM8 4.5h8M9 11v5m3-5v5m3-5v5"/></svg>
+                </span>
+              </div>
+              <div class="metric-value" id="metric-cost">Rp0</div>
+              <div class="metric-foot"><span class="metric-dot orange"></span><span id="cost-foot">Biaya yang sudah dicatat</span></div>
+            </article>
+            <article class="metric-card profit-card">
+              <div class="metric-top">
+                <span class="metric-label">Keuntungan bersih</span>
+                <span class="metric-icon profit-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3.5v17m4-13.5c0-1.7-1.7-3-4-3s-4 1.3-4 3 1.4 2.7 4 3.5 4 1.8 4 3.5-1.7 3-4 3-4-1.3-4-3"/></svg>
+                </span>
+              </div>
+              <div class="metric-value" id="metric-profit">Rp0</div>
+              <div class="metric-foot"><span class="metric-dot green"></span><span id="profit-foot">Pemasukan dikurangi biaya operasional</span></div>
+            </article>
+          </section>
+
+          <section class="insight-grid">
+            <article class="panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Arus kas kebun</h2>
+                  <p>Perbandingan pemasukan dan biaya operasional</p>
+                </div>
+                <label class="period-control">
+                  <span class="sr-only">Periode grafik</span>
+                  <select id="chart-period" aria-label="Periode grafik">
+                    <option value="6">6 bulan terakhir</option>
+                    <option value="12" selected>12 bulan terakhir</option>
+                    <option value="all">Semua data</option>
+                  </select>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg>
+                </label>
+              </div>
+              <div class="chart-legend">
+                <span><i class="legend-dot income-legend"></i>Pemasukan</span>
+                <span><i class="legend-dot expense-legend"></i>Biaya operasional</span>
+              </div>
+              <div class="chart-wrap" id="chart-wrap">
+                <div class="chart-empty" id="chart-empty">
+                  <span class="chart-empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3.5 19.5h17M5 17l5-5 3.5 3.5L19 9"/></svg>
+                  </span>
+                  <strong>Grafik akan tampil di sini</strong>
+                  <span>Tambahkan pemasukan bulanan untuk melihat arus kas kebun.</span>
+                </div>
+                <svg class="chart-svg" id="cashflow-chart" role="img" aria-label="Grafik pemasukan dan biaya operasional per bulan"></svg>
+              </div>
+            </article>
+
+            <article class="panel roi-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Pengembalian modal</h2>
+                  <p>Keuntungan dibandingkan total modal</p>
+                </div>
+                <span class="info-badge" title="ROI dihitung dari keuntungan bersih dibagi total modal, dikali 100%." aria-label="ROI dihitung dari keuntungan bersih dibagi total modal, dikali 100%">i</span>
+              </div>
+              <div class="roi-content">
+                <div class="roi-ring" id="roi-ring" role="img" aria-label="Pengembalian modal 0 persen">
+                  <div class="roi-ring-inner">
+                    <strong id="roi-value">0<span>%</span></strong>
+                    <small>ROI</small>
+                  </div>
+                </div>
+                <div class="roi-copy">
+                  <strong id="roi-heading">Belum ada data</strong>
+                  <p id="roi-description">Atur total modal dan catat pemasukan untuk melihat pengembalian investasi kebun Anda.</p>
+                </div>
+              </div>
+              <div class="roi-divider"></div>
+              <div class="roi-amount-row"><span>Modal awal</span><strong id="roi-capital">Rp0</strong></div>
+              <div class="roi-amount-row"><span>Keuntungan bersih</span><strong class="roi-profit-amount" id="roi-profit">Rp0</strong></div>
+              <div class="roi-note"><span class="note-check" aria-hidden="true">✓</span> Perhitungan berdasarkan data yang tercatat</div>
+            </article>
+          </section>
+
+          <section class="panel transactions-panel" id="riwayat">
+            <div class="table-heading">
+              <div>
+                <h2>Riwayat pemasukan</h2>
+                <p>Catatan bulanan hasil dan biaya kebun Anda</p>
+              </div>
+              <div class="table-tools">
+                <label class="search-box">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4 4"/></svg>
+                  <input id="search-input" type="search" placeholder="Cari bulan..." aria-label="Cari riwayat pemasukan" />
+                </label>
+                <button class="button button-small button-soft" id="table-add-button" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  Tambah data
+                </button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">BULAN</th>
+                    <th scope="col">PEMASUKAN</th>
+                    <th scope="col">BIAYA OPERASIONAL</th>
+                    <th scope="col">KEUNTUNGAN BERSIH</th>
+                    <th scope="col">CATATAN</th>
+                    <th scope="col"><span class="sr-only">Aksi</span></th>
+                  </tr>
+                </thead>
+                <tbody id="income-table-body"></tbody>
+              </table>
+              <div class="table-empty" id="table-empty">
+                <span class="empty-illustration" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none"><rect x="11" y="13" width="42" height="39" rx="7"/><path d="M21 9v9m22-9v9M11 25h42m-31 10h9m-9 8h19"/></svg>
+                  <span>+</span>
+                </span>
+                <strong>Belum ada pemasukan tercatat</strong>
+                <p>Mulai catat hasil panen bulanan untuk memantau keuntungan kebun.</p>
+                <button class="button button-primary" id="empty-add-button" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  Catat pemasukan pertama
+                </button>
+              </div>
+            </div>
+            <div class="table-footer">
+              <span id="table-count">Menampilkan 0 catatan</span>
+              <span>Semua nilai dalam Rupiah (IDR)</span>
+            </div>
+          </section>
+          <footer class="page-footer"><span>© 2026 Sawitku</span><span>Dibuat untuk pengelolaan kebun yang lebih terukur <span aria-hidden="true">🌱</span></span></footer>
+        </div>
+      </main>
+    </div>
+
+    <nav class="mobile-navigation" aria-label="Navigasi bawah">
+      <a class="mobile-nav-link active" id="mobile-dashboard-link" href="#dashboard" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="mobile-nav-link" id="mobile-income-link" href="#riwayat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h3m-3 3h7"/></svg>
+        <span>Pemasukan</span>
+      </a>
+      <button class="mobile-nav-add" id="mobile-add-income" type="button" aria-label="Tambah pemasukan">
+        <span class="mobile-nav-add-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <span>Catat</span>
+      </button>
+    </nav>
+
+    <dialog class="modal" id="income-modal" aria-labelledby="income-modal-title">
+      <form class="modal-form" id="income-form">
+        <div class="modal-heading">
+          <div><span class="modal-kicker">CATATAN KEUANGAN</span><h2 id="income-modal-title">Tambah pemasukan</h2><p>Masukkan hasil dan biaya kebun untuk bulan yang dipilih.</p></div>
+          <button class="icon-button" type="button" data-close="income-modal" aria-label="Tutup">×</button>
+        </div>
+        <label class="field-label" for="income-month">Bulan pencatatan <span>*</span></label>
+        <input class="text-field" id="income-month" name="month" type="month" required />
+        <div class="field-row">
+          <div><label class="field-label" for="income-amount">Total pemasukan <span>*</span></label><div class="currency-field"><span>Rp</span><input class="text-field" id="income-amount" name="revenue" type="number" min="0" step="1" inputmode="numeric" placeholder="0" required /></div></div>
+          <div><label class="field-label" for="income-cost">Biaya operasional</label><div class="currency-field"><span>Rp</span><input class="text-field" id="income-cost" name="cost" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="0" /></div></div>
+        </div>
+        <label class="field-label" for="income-note">Catatan <span class="optional">(opsional)</span></label>
+        <input class="text-field" id="income-note" name="note" type="text" maxlength="120" placeholder="Contoh: hasil panen 2 ton, harga TBS ..." />
+        <p class="field-hint">Satu catatan per bulan. Menyimpan ulang bulan yang sama akan memperbarui datanya.</p>
+        <div class="modal-actions"><button class="button button-outline" type="button" data-close="income-modal">Batal</button><button class="button button-primary" type="submit">Simpan pemasukan</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="settings-modal" aria-labelledby="settings-modal-title">
+      <form class="modal-form" id="settings-form">
+        <div class="modal-heading">
+          <div><span class="modal-kicker">PROFIL INVESTASI</span><h2 id="settings-modal-title">Profil kebun</h2><p>Atur informasi kebun dan modal awal investasi Anda.</p></div>
+          <button class="icon-button" type="button" data-close="settings-modal" aria-label="Tutup">×</button>
+        </div>
+        <label class="field-label" for="settings-farm-name">Nama kebun <span>*</span></label>
+        <input class="text-field" id="settings-farm-name" name="farmName" type="text" maxlength="60" placeholder="Contoh: Kebun Plasma Sei Meranti" required />
+        <div class="field-row">
+          <div><label class="field-label" for="settings-capital">Total modal awal <span>*</span></label><div class="currency-field"><span>Rp</span><input class="text-field" id="settings-capital" name="capital" type="number" min="0" step="1" inputmode="numeric" placeholder="0" required /></div></div>
+          <div><label class="field-label" for="settings-area">Luas lahan (ha)</label><input class="text-field" id="settings-area" name="area" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Contoh: 2.5" /></div>
+        </div>
+        <label class="field-label" for="settings-date">Tanggal mulai investasi</label>
+        <input class="text-field" id="settings-date" name="startDate" type="date" />
+        <p class="field-hint">Modal awal digunakan sebagai dasar perhitungan ROI. Data hanya disimpan di browser perangkat ini.</p>
+        <div class="modal-actions"><button class="button button-outline" type="button" data-close="settings-modal">Batal</button><button class="button button-primary" type="submit">Simpan profil</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="modal confirm-modal" id="delete-modal" aria-labelledby="delete-modal-title">
+      <form class="modal-form" id="delete-form">
+        <div class="modal-heading">
+          <div><span class="modal-kicker">HAPUS CATATAN</span><h2 id="delete-modal-title">Hapus pemasukan ini?</h2><p id="delete-description">Catatan yang dihapus tidak dapat dikembalikan.</p></div>
+          <button class="icon-button" type="button" data-close="delete-modal" aria-label="Tutup">×</button>
+        </div>
+        <div class="modal-actions"><button class="button button-outline" type="button" data-close="delete-modal">Batal</button><button class="button button-danger" type="submit">Ya, hapus</button></div>
+      </form>
+    </dialog>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
